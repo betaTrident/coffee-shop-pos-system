@@ -1,24 +1,33 @@
 import React, { useState, useEffect } from "react";
 import Login from "./pages/Login";
 import AdminInterface from "./pages/AdminInterface";
+import { logout, subscribeToAuthState } from "@/services/authService";
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthReady, setIsAuthReady] = useState(false);
 
   useEffect(() => {
-    const authStatus = localStorage.getItem("isAuthenticated");
-    setIsAuthenticated(authStatus === "true");
+    const unsubscribe = subscribeToAuthState((user) => {
+      setIsAuthenticated(Boolean(user));
+      setIsAuthReady(true);
+    });
+
+    return unsubscribe;
   }, []);
 
   const handleLogin = () => {
     setIsAuthenticated(true);
-    localStorage.setItem("isAuthenticated", "true");
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await logout();
     setIsAuthenticated(false);
-    localStorage.removeItem("isAuthenticated");
   };
+
+  if (!isAuthReady) {
+    return null;
+  }
 
   return (
     <div>

@@ -1,5 +1,7 @@
-import axios from "axios";
 import React, { useEffect, useState } from "react";
+import { updateProduct } from "@/services/productService";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 function UpdateProductModal({ closeModal, showSuccessfullySaveModal, productToUpdate, updateProductList }) {
   const [isVisible, setIsVisible] = useState(false);
@@ -31,28 +33,24 @@ function UpdateProductModal({ closeModal, showSuccessfullySaveModal, productToUp
 
   const handleSave = async () => {
     try {
-      const response = await axios.put(`/api/products/${productToUpdate._id}`, {
-        prod_name: product.prod_name,
-        prod_price: product.prod_price,
-        prod_category: product.prod_category,
-      });
-
       if (
         product.prod_name === productToUpdate.prod_name &&
-        product.prod_price === productToUpdate.prod_price &&
+        String(product.prod_price) === String(productToUpdate.prod_price) &&
         product.prod_category === productToUpdate.prod_category
       ) {
         setNoChanges(true);
         return;
       }
 
-      if (response.status === 200) {
-        updateProductList(response.data);
-        showSuccessfullySaveModal();
-        closeModal();
-      } else {
-        console.error("Failed to update product", response.status);
-      }
+      const updatedProduct = await updateProduct(productToUpdate._id, {
+        prod_name: product.prod_name,
+        prod_price: product.prod_price,
+        prod_category: product.prod_category,
+      });
+
+      updateProductList(updatedProduct);
+      showSuccessfullySaveModal();
+      closeModal();
     } catch (err) {
       console.error("Error updating product: ", err);
     }
@@ -60,45 +58,45 @@ function UpdateProductModal({ closeModal, showSuccessfullySaveModal, productToUp
 
   return (
     <div
-      className={`w-full z-50 fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 ${
+      className={`w-full z-50 fixed inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm ${
         isVisible ? "opacity-100" : "opacity-0"
       } transition-opacity duration-300`}
     >
       <div
-        className={`bg-white p-6 rounded-lg shadow-lg w-[300px] text-center transform ${
-          isVisible ? "translate-y-0" : "-translate-y-10"
-        } transition-transform duration-300`}
+        className={`bg-white border border-gray-200 p-6 rounded-xl shadow-2xl w-[320px] text-center transform ${
+          isVisible ? "scale-100 translate-y-0" : "scale-95 translate-y-4"
+        } transition-all duration-300`}
       >
-        <h3 className="text-lg font-semibold mb-4">Update Product Details</h3>
+        <h3 className="text-xl font-bold text-gray-900 mb-6">Update Product Details</h3>
 
-        <div className="mb-4">
-          <label className="block text-left font-medium mb-1">Product Name</label>
-          <input
+        <div className="mb-4 text-left">
+          <label className="block text-sm font-semibold text-gray-700 mb-1.5">Product Name</label>
+          <Input
             type="text"
             name="prod_name"
             value={product.prod_name}
             onChange={handleUpdateChange}
-            className="w-full border border-gray-300 rounded px-3 py-2"
             placeholder="Enter product name"
+            className="border-gray-300 focus-visible:ring-orange-500"
           />
         </div>
 
-        <div className="mb-4">
-          <label className="block text-left font-medium mb-1">Price</label>
-          <input
+        <div className="mb-4 text-left">
+          <label className="block text-sm font-semibold text-gray-700 mb-1.5">Price</label>
+          <Input
             type="number"
             name="prod_price"
             value={product.prod_price}
             onChange={handleUpdateChange}
-            className="w-full border border-gray-300 rounded px-3 py-2"
-            placeholder="Enter price"
+            placeholder="0.00"
+            className="border-gray-300 focus-visible:ring-orange-500"
           />
         </div>
 
-        <div className="mb-4">
-          <label className="block text-left font-medium mb-1">Product Category</label>
+        <div className="mb-4 text-left">
+          <label className="block text-sm font-semibold text-gray-700 mb-1.5">Product Category</label>
           <select
-            className="w-full border border-gray-300 rounded px-3 py-2"
+            className="flex h-9 w-full rounded-md border border-gray-300 bg-white px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
             name="prod_category"
             value={product.prod_category}
             onChange={handleUpdateChange}
@@ -109,15 +107,15 @@ function UpdateProductModal({ closeModal, showSuccessfullySaveModal, productToUp
           </select>
         </div>
 
-        {noChanges && <p className="text-red-500 text-sm mb-[10%]">No changes has been made</p>}
+        {noChanges && <p className="text-red-500 text-xs my-3">No changes have been made</p>}
 
-        <div className="flex justify-around relative mt-2">
-          <button className="btn-confirm bg-blue-500 text-white py-1 px-4 rounded" onClick={handleSave}>
-            Save
-          </button>
-          <button className="btn-cancel bg-gray-300 py-1 px-4 rounded" onClick={closeModal}>
+        <div className="flex gap-3 justify-end mt-6">
+          <Button variant="outline" className="w-1/2" onClick={closeModal}>
             Cancel
-          </button>
+          </Button>
+          <Button className="w-1/2" onClick={handleSave}>
+            Save
+          </Button>
         </div>
       </div>
     </div>

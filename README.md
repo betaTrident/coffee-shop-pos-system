@@ -1,92 +1,104 @@
-# Coffito POS Web
+# ☕ Coffito Coffee Shop POS
 
-A Point-of-Sale web application for Coffito Cafe built with React + Vite (frontend) and Express + MongoDB (backend).
+A web-based Point of Sale (POS) system designed for coffee shops and cafés — built with **React**, **Vite**, **Tailwind CSS**, **Express**, and **MongoDB**.
 
-## Project Structure
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
+![React](https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat&logo=mongodb&logoColor=white)
 
-```
-Coffito-POS-Web/
-├── .env                        # Environment variables
-├── .gitignore
-├── package.json                # Unified dependencies & scripts
-├── index.html                  # Vite entry HTML
-├── vite.config.js              # Vite configuration
-├── tailwind.config.js          # Tailwind CSS configuration
-├── postcss.config.js           # PostCSS configuration
-├── eslint.config.js            # ESLint configuration
-├── start_pm2.bat               # PM2 startup script
-│
-├── src/                        # React frontend
-│   ├── main.jsx                # App entry point
-│   ├── App.jsx                 # Root component
-│   ├── index.css               # Global styles (Tailwind)
-│   ├── assets/                 # Static assets (images, logos)
-│   ├── components/
-│   │   ├── layout/             # Layout components
-│   │   │   ├── Sidebar.jsx
-│   │   │   ├── DateTime.jsx
-│   │   │   └── TopbarSalesReport.jsx
-│   │   └── common/             # Reusable components
-│   │       ├── GrandTotal.jsx
-│   │       ├── AddProductModal.jsx
-│   │       ├── ConfirmModal.jsx
-│   │       ├── ExportedModal.jsx
-│   │       ├── Successfully.jsx
-│   │       ├── UpdateAccModal.jsx
-│   │       └── UpdateProdModal.jsx
-│   └── pages/                  # Page components
-│       ├── Login.jsx
-│       ├── AdminInterface.jsx
-│       ├── Dashboard.jsx
-│       ├── Product.jsx
-│       ├── Accounts.jsx
-│       ├── Transaction.jsx
-│       ├── ItemSold.jsx
-│       ├── SalesReportDaily.jsx
-│       ├── SalesReportMonthly.jsx
-│       └── SalesReportYearly.jsx
-│
-└── server/                     # Express backend
-    ├── index.js                # Server entry point
-    ├── config/
-    │   └── db.js               # MongoDB connection
-    ├── models/
-    │   ├── Product.js          # Product schema
-    │   └── User.js             # User schema
-    └── routes/
-        ├── productRoutes.js    # Product API routes
-        └── userRoutes.js       # User API routes
-```
+---
+
+## Features
+
+- **Dashboard** — Overview of total sales, cups sold, total products, and best-selling items
+- **Product Management** — Add, update, and delete products with search functionality
+- **Sales Reports** — View daily, monthly, and yearly sales data with export to CSV
+- **Transaction History** — Track all completed transactions
+- **Item Sold Tracking** — Monitor individual item sales
+- **Account Management** — Manage admin and staff accounts
+- **Authentication** — Login system with admin/staff roles
+
+## Tech Stack
+
+| Layer     | Technology                        |
+|-----------|-----------------------------------|
+| Frontend  | React 18, Vite, Tailwind CSS      |
+| Backend   | Express.js, Node.js               |
+| Database  | MongoDB with Mongoose             |
+| Icons     | React Icons                       |
+| HTTP      | Axios                             |
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+
-- MongoDB running locally
+- [Node.js](https://nodejs.org/) v18 or higher
+- [MongoDB](https://www.mongodb.com/) running locally on port `27017`
 
 ### Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/betaTrident/Coffito-Coffee-Shop-POS.git
+cd Coffito-Coffee-Shop-POS
+
+# Install dependencies
 npm install
 ```
 
-### Development
+### Environment Setup
+
+Create a `.env` file in the root directory:
+
+```env
+MONGODB_URI=mongodb://localhost:27017/COFFITO
+PORT=5000
+```
+
+### Running the App
 
 ```bash
-# Start frontend only
+# Start frontend (Vite dev server)
 npm run dev
 
-# Start backend only
+# Start backend (Express server)
 npm run server
 
-# Start both frontend and backend
+# Start both at the same time
 npm run dev:all
 ```
 
-### Production Build
+### Production
 
 ```bash
 npm run build
 npm run preview
 ```
+
+## Project Structure
+
+```
+├── src/                    # React frontend
+│   ├── pages/              # Page-level components
+│   ├── components/
+│   │   ├── layout/         # Sidebar, Topbar, DateTime
+│   │   └── common/         # Modals, shared UI
+│   └── assets/             # Images and logos
+│
+├── server/                 # Express backend
+│   ├── config/             # Database connection
+│   ├── models/             # Mongoose schemas
+│   └── routes/             # API route handlers
+│
+├── index.html              # Vite entry point
+├── vite.config.js          # Vite + path alias config
+├── tailwind.config.js      # Tailwind theme config
+└── package.json            # Scripts and dependencies
+```
+
+## License
+
+This project is for educational purposes.

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 
 function ConfirmModal({ closeModalConfirmModal, showSuccessfullySaveModal, deleteProduct }) {
   const [isVisible, setIsVisible] = useState(false);
@@ -19,25 +20,25 @@ function ConfirmModal({ closeModalConfirmModal, showSuccessfullySaveModal, delet
 
   return (
     <div
-      className={`w-full z-50 fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 ${
+      className={`w-full z-50 fixed inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm ${
         isVisible ? "opacity-100" : "opacity-0"
       } transition-opacity duration-300`}
     >
       <div
-        className={`bg-white p-6 rounded-lg shadow-lg w-[300px] text-center transform ${
-          isVisible ? "translate-y-0" : "-translate-y-10"
-        } transition-transform duration-300`}
+        className={`bg-white border border-gray-200 p-6 rounded-xl shadow-2xl w-[320px] text-center transform ${
+          isVisible ? "scale-100 translate-y-0" : "scale-95 translate-y-4"
+        } transition-all duration-300`}
       >
-        <h3 className="text-lg font-semibold mb-4">Confirm Deletion</h3>
-        <p>Are you sure you want to delete this product?</p>
+        <h3 className="text-xl font-bold text-gray-900 mb-3">Confirm Deletion</h3>
+        <p className="text-sm text-gray-500 mb-6">Are you sure you want to delete this product? This action cannot be undone.</p>
 
-        <div className="mt-4 flex justify-around">
-          <button className="btn-confirm bg-red-500 text-white py-1 px-4 rounded" onClick={ModalSaveChanges}>
-            Yes
-          </button>
-          <button className="btn-cancel bg-gray-300 py-1 px-4 rounded" onClick={closeModalConfirmModal}>
+        <div className="flex gap-3 justify-end mt-6">
+          <Button variant="outline" className="w-1/2" onClick={closeModalConfirmModal}>
             No
-          </button>
+          </Button>
+          <Button variant="destructive" className="w-1/2" onClick={ModalSaveChanges}>
+            Yes, Delete
+          </Button>
         </div>
       </div>
     </div>

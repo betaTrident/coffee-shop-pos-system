@@ -1,14 +1,14 @@
-import axios from "axios";
 import React, { useState, useEffect } from "react";
+import { updateUserProfile } from "@/services/userService";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 function UpdateAccModal({ onClose, user, onUpdate }) {
   const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
 
   useEffect(() => {
     if (user) {
       setUsername(user.username);
-      setPassword(user.password);
     }
   }, [user]);
 
@@ -16,13 +16,12 @@ function UpdateAccModal({ onClose, user, onUpdate }) {
     event.preventDefault();
 
     try {
-      const response = await axios.put(`/api/users/${user.user_id}`, {
+      const updatedUser = await updateUserProfile(user.user_id, {
         username,
-        password,
       });
 
-      console.log("Update user data: ", response.data);
-      onUpdate(response.data);
+      console.log("Update user data: ", updatedUser);
+      onUpdate(updatedUser);
       onClose();
     } catch (err) {
       console.log("Error updating user: ", err);
@@ -37,50 +36,39 @@ function UpdateAccModal({ onClose, user, onUpdate }) {
 
   return (
     <div
-      className={`w-full z-50 fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 ${
+      className={`w-full z-50 fixed inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm ${
         isVisible ? "opacity-100" : "opacity-0"
       } transition-opacity duration-300`}
     >
       <div
-        className={`bg-white p-6 rounded-lg shadow-lg w-[300px] text-center transform ${
-          isVisible ? "translate-y-0" : "-translate-y-10"
-        } transition-transform duration-300`}
+        className={`bg-white border border-gray-200 p-6 rounded-xl shadow-2xl w-[320px] text-center transform ${
+          isVisible ? "scale-100 translate-y-0" : "scale-95 translate-y-4"
+        } transition-all duration-300`}
       >
-        <div>
-          <h3 className="text-lg font-semibold mb-4">Update Account</h3>
-        </div>
-        <form onSubmit={handleSubmit}>
-          <div className="input-div">
-            <label className="block text-left font-medium mb-1">Username</label>
-            <input
+        <h3 className="text-xl font-bold text-gray-900 mb-6">Update Account</h3>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <div className="text-left flex flex-col gap-1.5">
+            <label className="block text-sm font-semibold text-gray-700">Username</label>
+            <Input
               type="text"
-              className="input-fields"
               placeholder="Enter username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
+              className="border-gray-300 focus-visible:ring-orange-500"
               required
             />
-            <br />
-            <br />
-            <label className="block text-left font-medium mb-1">Password</label>
-            <input
-              type="password"
-              className="input-fields pr-2"
-              placeholder="Enter password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
+            <p className="text-left text-xs text-gray-400 mt-2 leading-relaxed">
+              Passwords are managed securely through Firebase Authentication.
+            </p>
           </div>
-          <br />
 
-          <div className="btn-div">
-            <button type="submit" className="btn-confirm bg-blue-500 text-white py-1 px-4 rounded mr-4">
-              Save
-            </button>
-            <button type="button" onClick={onClose} className="btn-cancel bg-gray-300 py-1 px-4 rounded">
+          <div className="flex gap-3 justify-end mt-4">
+            <Button type="button" variant="outline" className="w-1/2" onClick={onClose}>
               Close
-            </button>
+            </Button>
+            <Button type="submit" className="w-1/2">
+              Save
+            </Button>
           </div>
         </form>
       </div>

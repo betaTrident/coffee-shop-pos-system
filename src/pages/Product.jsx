@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 import AddProductModal from "@/components/common/AddProductModal";
 import DateTime from "@/components/layout/DateTime";
 import { IoSearch } from "react-icons/io5";
@@ -8,6 +7,9 @@ import { MdDelete, MdModeEdit } from "react-icons/md";
 import Successfully from "@/components/common/Successfully";
 import ConfirmModal from "@/components/common/ConfirmModal";
 import UpdateProductModal from "@/components/common/UpdateProdModal";
+import { deleteProduct as deleteProductById, getProducts } from "@/services/productService";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 function Product() {
   const [products, setProducts] = useState([]);
@@ -52,7 +54,7 @@ function Product() {
   // DELETE a product
   const deleteProduct = async () => {
     try {
-      await axios.delete(`/api/products/${productToDelete._id}`);
+      await deleteProductById(productToDelete._id);
       setProducts((prevProducts) =>
         prevProducts.filter((product) => product._id !== productToDelete._id)
       );
@@ -71,8 +73,7 @@ function Product() {
 
   const fetchProducts = async () => {
     try {
-      const response = await axios.get("/api/products");
-      const productData = Array.isArray(response.data) ? response.data : [];
+      const productData = await getProducts();
       setProducts(productData);
       setFilteredProducts(productData);
     } catch (err) {
@@ -107,7 +108,7 @@ function Product() {
   const updateProductList = (updatedProduct) => {
     setProducts((prevProducts) =>
       prevProducts.map((product) =>
-        product.id === updatedProduct._id ? updatedProduct : product
+        product._id === updatedProduct._id ? updatedProduct : product
       )
     );
 
@@ -127,22 +128,21 @@ function Product() {
 
       <div className="details">
         <div className="flex flex-col">
-          <div className="flex justify-between mt-5 mb-3 items-center">
-            <div className="search w-[250px]">
-              <label>
-                <IoSearch className="text-gray-400 mr-2" />
-                <input
-                  type="text"
-                  placeholder="Search"
-                  value={searchQuery}
-                  onChange={handleSearch}
-                  onKeyDown={handleSearch}
-                />
-              </label>
+          <div className="flex justify-between mt-5 mb-3 items-center gap-4">
+            <div className="relative w-[250px] flex items-center">
+              <IoSearch className="absolute left-3 text-gray-400 w-4 h-4" />
+              <Input
+                type="text"
+                placeholder="Search products..."
+                value={searchQuery}
+                onChange={handleSearch}
+                onKeyDown={handleSearch}
+                className="pl-9 h-10 w-full bg-white border border-gray-300"
+              />
             </div>
-            <button className="button" onClick={openAddProdModal}>
-              Add Product <RiAddCircleLine className="button-icon" />
-            </button>
+            <Button className="h-10 px-4 flex items-center gap-2" onClick={openAddProdModal}>
+              Add Product <RiAddCircleLine className="w-5 h-5" />
+            </Button>
           </div>
 
           <div className="con-table daily-table p-1 rounded-lg bg-border-color w-full overflow-hidden h-full">
@@ -216,8 +216,8 @@ function Product() {
           closeModal={closeAddProdModal}
           showSuccessfullySaveModal={showSuccessfullySaveModal}
           addProductToTable={(newProduct) => {
-            setProducts([...products, newProduct]);
-            setFilteredProducts([...products, newProduct]);
+            setProducts((prevProducts) => [newProduct, ...prevProducts]);
+            setFilteredProducts((prevProducts) => [newProduct, ...prevProducts]);
           }}
         />
       )}

@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import loginlogo from "@/assets/CoffitoLogo.png";
-import axios from "axios";
+import { loginWithPassword } from "@/services/authService";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 function Login({ onLogin }) {
   const [username, setUsername] = useState("");
@@ -25,17 +27,13 @@ function Login({ onLogin }) {
       return;
     }
 
-    const user_id = "12134";
     try {
-      const response = await axios.post("/api/users", {
+      await loginWithPassword({
         username,
         password,
-        user_id,
       });
 
-      if (response.status === 200) {
-        onLogin();
-      }
+      onLogin();
     } catch (err) {
       setError("Invalid credentials");
       console.error("Login error:", err);
@@ -43,48 +41,50 @@ function Login({ onLogin }) {
   };
 
   return (
-    <div className="login-parent flex flex-row justify-center items-center min-h-screen">
-      <div className="loginlogo mr-[10%]">
-        <img src={loginlogo} alt="Coffito Cafe" />
+    <div className="login-parent flex flex-col md:flex-row justify-center items-center min-h-screen bg-gray-50 p-6">
+      <div className="loginlogo mb-8 md:mb-0 md:mr-16 max-w-[200px] md:max-w-xs">
+        <img src={loginlogo} alt="Coffito Cafe" className="w-full h-auto object-contain" />
       </div>
 
-      <div className="login-box">
-        <h2 className="h2login">Login</h2>
-        <div className="login-fields">
-          <form onSubmit={handleSubmit} className="flex flex-col">
-            <label>
-              Username: <br />
-              <input
-                className="input-fields focus:outline-none"
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-              />
-            </label>
+      <div className="bg-white p-8 rounded-xl shadow-xl border border-gray-150 w-full max-w-sm">
+        <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">Login</h2>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1.5 text-left">
+            <label className="text-sm font-semibold text-gray-700">Username or Email</label>
+            <Input
+              type="text"
+              placeholder="Enter username or email"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              className={usernameError ? "border-red-500 focus-visible:ring-red-500" : "border-gray-300 focus-visible:ring-orange-500"}
+            />
             {usernameError && (
-              <div className="error-message">{usernameError}</div>
+              <p className="text-red-500 text-xs mt-0.5">{usernameError}</p>
             )}
-            <br />
-            <label>
-              Password: <br />
-              <input
-                className="input-fields focus:outline-none"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </label>
+          </div>
 
-            <br />
-            <button className="login-btn rounded-md" type="submit">
-              Log In
-            </button>
-            {error && (
-              <div className="error-message mt-4 text-center">{error}</div>
+          <div className="flex flex-col gap-1.5 text-left">
+            <label className="text-sm font-semibold text-gray-700">Password</label>
+            <Input
+              type="password"
+              placeholder="Enter password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className={passwordError ? "border-red-500 focus-visible:ring-red-500" : "border-gray-300 focus-visible:ring-orange-500"}
+            />
+            {passwordError && (
+              <p className="text-red-500 text-xs mt-0.5">{passwordError}</p>
             )}
-            <br />
-          </form>
-        </div>
+          </div>
+
+          <Button type="submit" className="w-full h-10 mt-2">
+            Log In
+          </Button>
+
+          {error && (
+            <p className="text-red-500 text-sm mt-2 text-center bg-red-50 py-1.5 px-3 rounded border border-red-100">{error}</p>
+          )}
+        </form>
       </div>
     </div>
   );
