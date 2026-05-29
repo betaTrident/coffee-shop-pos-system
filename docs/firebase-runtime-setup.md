@@ -2,6 +2,24 @@
 
 The app is now wired to Firebase Auth and Cloud Firestore.
 
+## Environment Variables
+
+Firebase web config should be stored in `.env`, not hardcoded in source files.
+
+Copy `.env.example` to `.env` and fill in:
+
+```txt
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_STORAGE_BUCKET=
+VITE_FIREBASE_MESSAGING_SENDER_ID=
+VITE_FIREBASE_APP_ID=
+VITE_FIREBASE_MEASUREMENT_ID=
+```
+
+Vite variables prefixed with `VITE_` are included in the browser build. Firebase web API keys are not private server secrets, so real security must come from Firebase Auth, Firestore Security Rules, authorized domains, API key restrictions, and App Check.
+
 ## Required Firebase Console Setup
 
 ### Authentication
